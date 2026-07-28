@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LOSA Official Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0a0f1e;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      background: rgba(10, 15, 30, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+    }
+    nav a {
+      margin-left: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h2 {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0f1e;
+      border: none;
+      font-weight: 600;
+    }
+    section {
+      margin-top: 60px;
+    }
+    section h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    section p.section-desc {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .price {
+      font-size: 24px;
+      margin: 6px 0 12px;
+    }
+    .price span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .badge-free { color: var(--green); border-color: var(--green); }
+    .badge-paid { color: var(--accent); border-color: var(--accent); }
+    .badge-pro { color: var(--red); border-color: var(--red); }
+
+    /* PRODUCT CARDS CLICKABLE */
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .product {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .product:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .product h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .product p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="https://i.imgur.com/iCmBFxy.png" alt="LOSA Logo">
+    <h1>LOSA</h1>
+  </div>
+  <nav>
+    <a href="#pricing">Pricing</a>
+    <a href="#products">Products</a>
+    <a href="#company">Company</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>The Future of Privacy</h2>
+    <p>
+      Losa is the best company for privacy and security — always free, always safe.
+    </p>
+    <button class="btn btn-primary">Get Started</button>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="section-desc">Choose the plan that fits your needs.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge badge-free">Free</span>
+        <h3>Starter</h3>
+        <p class="price">$0 <span>/ forever</span></p>
+        <ul>
+          <li>• Basic tools</li>
+          <li>• Limited usage</li>
+          <li>• Good for testing</li>
+        </ul>
+        <button class="btn">Start Free</button>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-pro">Pro</span>
+        <h3>Enterprise</h3>
+        <p class="price">Custom <span>/ Mo</span></p>
+        <ul>
+          <li>• Unlimited or limited usage</li>
+          <li>• Custom integrations</li>
+          <li>• Dedicated support</li>
+        </ul>
+        <button class="btn">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2>Products</h2>
+
+    <div class="grid">
+
+      <a href="https://discord.gg/gUtdQvYsgU" class="product-link">
+        <div class="product">
+          <h3>LOSA Discord Bot Host</h3>
+          <p>Losa hosts everything securely and always free.</p>
+          <div class="tag-row">
+            <span class="tag">AI</span>
+            <span class="tag">Engine</span>
+            <span class="tag">Core</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://discord.gg/gUtdQvYsgU" class="product-link">
+        <div class="product">
+          <h3>LOSA Cloud</h3>
+          <p>Privacy‑first cloud platform.</p>
+          <div class="tag-row">
+            <span class="tag">Cloud</span>
+            <span class="tag">Compute</span>
+            <span class="tag">Scalable</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://your-url-here.com" class="product-link">
+        <div class="product">
+          <h3>LOSA IDE</h3>
+          <p>Lightweight coding environment — faster than VS Code.</p>
+          <div class="tag-row">
+            <span class="tag">Local</span>
+            <span class="tag">IDE</span>
+            <span class="tag">Offline</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://your-url-here.com" class="product-link">
+        <div class="product">
+          <h3>LOSA OS</h3>
+          <p>Privacy‑first operating system. Updates coming soon.</p>
+          <div class="tag-row">
+            <span class="tag">Custom</span>
+            <span class="tag">OS</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- COMPANY -->
+  <section id="company">
+    <h2>About LOSA</h2>
+    <p class="section-desc">
+      Losa is a privacy‑based company ensuring your data is always safe.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 LOSA — All rights reserved.
+</footer>
+
+</body>
+</html>
